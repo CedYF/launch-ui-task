@@ -1,0 +1,208 @@
+@import "tailwindcss";
+
+@font-face {
+  font-family: "Geist";
+  src: url("./fonts/GeistVF.woff") format("woff");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Geist Mono";
+  src: url("./fonts/GeistMonoVF.woff") format("woff");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+@custom-variant dark (&:is(.dark *));
+
+@theme {
+  --color-background: hsl(var(--background));
+  --color-foreground: hsl(var(--foreground));
+
+  --color-card: hsl(var(--card));
+  --color-card-foreground: hsl(var(--card-foreground));
+
+  --color-popover: hsl(var(--popover));
+  --color-popover-foreground: hsl(var(--popover-foreground));
+
+  --color-primary: hsl(var(--primary));
+  --color-primary-foreground: hsl(var(--primary-foreground));
+  --color-primary-hover: hsl(var(--primary-hover));
+
+  --color-secondary: hsl(var(--secondary));
+  --color-secondary-foreground: hsl(var(--secondary-foreground));
+
+  --color-muted: hsl(var(--muted));
+  --color-muted-foreground: hsl(var(--muted-foreground));
+
+  --color-accent: hsl(var(--accent));
+  --color-accent-foreground: hsl(var(--accent-foreground));
+
+  --color-destructive: hsl(var(--destructive));
+  --color-destructive-foreground: hsl(var(--destructive-foreground));
+
+  --color-success: hsl(var(--success));
+  --color-success-foreground: hsl(var(--success-foreground));
+
+  --color-warning: hsl(var(--warning));
+  --color-warning-foreground: hsl(var(--warning-foreground));
+
+  --color-info: hsl(var(--info));
+  --color-info-foreground: hsl(var(--info-foreground));
+
+  --color-border: hsl(var(--border));
+  --color-input: hsl(var(--input));
+  --color-ring: hsl(var(--ring));
+
+  /* Surface & text scale */
+  --color-canvas: hsl(var(--canvas));
+  --color-surface-subtle: hsl(var(--surface-subtle));
+  --color-divider: hsl(var(--divider));
+  --color-border-strong: hsl(var(--border-strong));
+  --color-subtle-foreground: hsl(var(--subtle-foreground));
+  --color-faint-foreground: hsl(var(--faint-foreground));
+
+  /* Two-tone navy sidebar shell */
+  --color-sidebar: hsl(var(--sidebar-background));
+  --color-sidebar-panel: hsl(var(--sidebar-panel));
+  --color-sidebar-foreground: hsl(var(--sidebar-foreground));
+  --color-sidebar-rail-foreground: hsl(var(--sidebar-rail-foreground));
+  --color-sidebar-muted: hsl(var(--sidebar-muted));
+  --color-sidebar-subtle: hsl(var(--sidebar-subtle));
+  --color-sidebar-hairline: hsl(var(--sidebar-hairline));
+  --color-sidebar-primary: hsl(var(--sidebar-primary));
+  --color-sidebar-primary-foreground: hsl(var(--sidebar-primary-foreground));
+  --color-sidebar-accent: hsl(var(--sidebar-accent));
+  --color-sidebar-accent-foreground: hsl(var(--sidebar-accent-foreground));
+  --color-sidebar-border: hsl(var(--sidebar-border));
+  --color-sidebar-ring: hsl(var(--sidebar-ring));
+
+  --font-sans: "Geist", -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
+  --font-mono:
+    "Geist Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+
+  /* Component corner radii (base 8px) */
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-control: calc(var(--radius) - 1px);
+  --radius-lg: var(--radius);
+  --radius-panel: calc(var(--radius) + 3px);
+  --radius-overlay: calc(var(--radius) + 4px);
+}
+
+@layer base {
+  :root {
+    --background: 0 0% 100%;
+    --foreground: 225 11% 7.1%;
+    --card: 0 0% 100%;
+    --card-foreground: 225 11% 7.1%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 225 11% 7.1%;
+    --primary: 221.2 83.2% 53.3%;
+    --primary-foreground: 0 0% 100%;
+    --primary-hover: 224.3 76.3% 48%;
+    --secondary: 220 15.7% 96.3%;
+    --secondary-foreground: 225 11% 7.1%;
+    --muted: 220 15.7% 96.3%;
+    --muted-foreground: 229 4.9% 44.1%;
+    --subtle-foreground: 219 6.4% 56.9%;
+    --faint-foreground: 219 8.5% 67.8%;
+    --canvas: 240 11.1% 98.2%;
+    --surface-subtle: 240 20% 99%;
+    --divider: 220 12% 95.1%;
+    --border-strong: 228 10.2% 80.8%;
+    --accent: 221.2 78.8% 95.9%;
+    --accent-foreground: 240 5.9% 10%;
+    --destructive: 0 84.2% 55.2%;
+    --destructive-foreground: 0 0% 98%;
+    --success: 140.6 84.2% 92.5%;
+    --success-foreground: 142.8 64.2% 24.1%;
+    --warning: 48 96.5% 88.8%;
+    --warning-foreground: 26 90.5% 37.1%;
+    --info: 204 93.8% 93.7%;
+    --info-foreground: 200.4 98% 39.4%;
+    --border: 228 13.5% 92.7%;
+    --input: 230 12.5% 90.6%;
+    --ring: 221.2 83.2% 53.3%;
+    --radius: 0.5rem;
+
+    /* Two-tone navy shell: rail #0A1B2E, panel #102A44 */
+    --sidebar-background: 211.7 64.3% 11%;
+    --sidebar-panel: 210 61.9% 16.5%;
+    --sidebar-foreground: 0 0% 100%;
+    --sidebar-rail-foreground: 210.6 26.6% 65.3%;
+    --sidebar-muted: 211.8 30.4% 78%;
+    --sidebar-subtle: 211 22.8% 58.8%;
+    --sidebar-hairline: 210.7 39.8% 22.2%;
+    --sidebar-primary: 213.2 61.3% 24.3%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 210 40.7% 23.1%;
+    --sidebar-accent-foreground: 0 0% 100%;
+    --sidebar-border: 220 13% 91%;
+    --sidebar-ring: 217.2 91.2% 59.8%;
+  }
+
+  .dark {
+    --background: 0 0% 9.0196%;
+    --foreground: 0 0% 89.8039%;
+    --card: 0 0% 14.902%;
+    --card-foreground: 0 0% 89.8039%;
+    --popover: 0 0% 14.902%;
+    --popover-foreground: 0 0% 89.8039%;
+    --primary: 221.2 82.2195% 52.8039%;
+    --primary-foreground: 0 0% 100%;
+    --primary-hover: 217.2 91.2% 59.8%;
+    --secondary: 0 0% 18.902%;
+    --secondary-foreground: 0 0% 89.8039%;
+    --muted: 0 0% 10.902%;
+    --muted-foreground: 0 0% 63.9216%;
+    --subtle-foreground: 0 0% 55%;
+    --faint-foreground: 0 0% 42%;
+    --canvas: 0 0% 7%;
+    --surface-subtle: 0 0% 11.5%;
+    --divider: 0 0% 17%;
+    --border-strong: 0 0% 36%;
+    --accent: 224.4444 54.2857% 22.9412%;
+    --accent-foreground: 213.3333 96.9231% 87.2549%;
+    --destructive: 0 84.2365% 60.1961%;
+    --destructive-foreground: 0 0% 100%;
+    --success: 144 40% 18%;
+    --success-foreground: 142 70% 70%;
+    --warning: 38 45% 20%;
+    --warning-foreground: 43 90% 72%;
+    --info: 204 45% 20%;
+    --info-foreground: 200 85% 74%;
+    --border: 0 0% 25.098%;
+    --input: 0 0% 25.098%;
+    --ring: 217.2193 91.2195% 59.8039%;
+
+    --sidebar-background: 220 32% 5%;
+    --sidebar-panel: 220 26% 7.5%;
+    --sidebar-rail-foreground: 220 10% 60%;
+    --sidebar-muted: 220 10% 76%;
+    --sidebar-subtle: 220 8% 54%;
+    --sidebar-hairline: 220 14% 13%;
+    --sidebar-foreground: 240 4.8% 95%;
+    --sidebar-primary: 221.3 35% 12%;
+    --sidebar-primary-foreground: 0 0% 98%;
+    --sidebar-accent: 215 25% 11%;
+    --sidebar-accent-foreground: 240 4.8% 100%;
+    --sidebar-border: 220 14% 12%;
+    --sidebar-ring: 217.2 91.2% 59.8%;
+  }
+
+  * {
+    border-color: var(--color-border);
+  }
+
+  body {
+    background-color: var(--color-canvas);
+    color: var(--color-foreground);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+}
