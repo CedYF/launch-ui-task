@@ -1,17 +1,17 @@
 # Launch Page UI Exercise
 
-Improve the `/launch` UI so it feels **clear and approachable for new users**, without removing what power users need.
+**Goal:** Increase activation of new users launching ads by reducing cognitive overload on `/launch` — without removing what power users need.
 
 Everything runs locally on sample data. No accounts or API keys required.
 
 ## The task
 
-Today `/launch` shows every control at once, which overwhelms new users. Redesign and simplify it so a first-time user can confidently launch a batch of ads:
+Today `/launch` exposes every control at once, which overwhelms new users and drops first-launch activation. Redesign and simplify it so more people complete their first launch with confidence:
 
-- **Clearer flow:** Make it obvious where to start, what is required vs. optional, and what happens next.
-- **Less clutter:** Keep essential fields front and center; tuck advanced controls (variations, UTMs, enhancements, naming, per-ad overrides, Table mode) cleanly out of the way until needed.
-- **Confidence before launch:** Show clearly what will be created (ads, ad sets, active vs. paused, warnings) before clicking **Launch**.
-- **Readable launch history:** Make running batches, partial/failed errors, retries, and drafts easy to scan.
+- **Reduce cognitive overload:** Clear hierarchy and progressive disclosure — keep essentials obvious and tuck advanced controls (variations, UTMs, enhancements, naming, per-ad overrides, Table mode) out of the way until needed.
+- **Guide to first launch:** Make it immediately clear what is required vs. optional and what to do next.
+- **Confidence before clicking Launch:** Make it obvious what will be created (ads, ad sets, active vs. paused, warnings) before submitting.
+- **Clear launch feedback:** Make active launches, partial/failed errors, retries, and drafts easy to scan.
 
 Only `/launch` is in scope (other sidebar tabs are placeholders). We will review the running UI together and do a short follow-up change on the call. No write-up needed.
 
