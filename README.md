@@ -1,59 +1,45 @@
-# Bulk Ad Launcher — Frontend UI Exercise
+# Launch Page UI Exercise
 
-Complete this offline task before the call: **redesign and simplify the `/launch` page so it feels approachable and clear for new users without removing power-user capabilities.**
+Improve the `/launch` UI so it feels **clear and approachable for new users**, without removing what power users need.
 
-Everything runs locally on sample data — no accounts, API keys, or external services are required, and no real ads are created.
+Everything runs locally on sample data. No accounts or API keys required.
 
-## The problem
+## The task
 
-Performance marketers use `/launch` to launch batches of ad creatives across Meta and TikTok ad sets. Today the screen exposes almost every control at once:
+Today `/launch` shows every control at once, which overwhelms new users. Redesign and simplify it so a first-time user can confidently launch a batch of ads:
 
-- Account selector, account defaults, Facebook Page / Instagram profiles, and Gallery vs. Table mode
-- Destination Ad Set search, multi-select, refresh, and quick Ad Set / Campaign duplication
-- Shared Ad Setup (primary text variations, headlines, description, CTA, active/paused toggle, website URL, UTM parameters + dynamic tokens, display link, pixel/tracking, copy templates, enhancements, naming rules)
-- Creatives panel (ad type picker, drag-and-drop or library modal, per-ad copy overrides, phone preview, save draft, schedule, launch)
-- Recent Launches (`Ad Launches`, `Launch Drafts`, `Scheduled Ads`, `Duplicates`, filters, batch details, and retry flows)
+- **Clearer flow:** Make it obvious where to start, what is required vs. optional, and what happens next.
+- **Less clutter:** Keep essential fields front and center; tuck advanced controls (variations, UTMs, enhancements, naming, per-ad overrides, Table mode) cleanly out of the way until needed.
+- **Confidence before launch:** Show clearly what will be created (ads, ad sets, active vs. paused, warnings) before clicking **Launch**.
+- **Readable launch history:** Make running batches, partial/failed errors, retries, and drafts easy to scan.
 
-Experienced marketers rely on these workflows, but **first-time and newer users find the page overwhelming**: it is hard to tell where to start, what is required vs. optional, which settings are shared across all ads vs. customized per ad, and what will actually happen when clicking **Launch**.
+Only `/launch` is in scope (other sidebar tabs are placeholders). We will review the running UI together and do a short follow-up change on the call. No write-up needed.
 
-## Offline task
+## Current screens
 
-Improve the UI of `/launch` so a **new user** can confidently launch their first batch in minutes — while keeping the advanced workflows accessible for experienced users.
+**Gallery view**
 
-Focus on:
+![Gallery view](docs/screenshots/01-gallery-view.png)
 
-1. **Less overwhelming first impression:** Establish a clear visual hierarchy and logical flow so new users immediately know the steps from start to launch.
-2. **Progressive disclosure:** Keep essential controls front and center, and tuck secondary/power-user options (variations, UTMs, display links, enhancements, naming rules, per-ad overrides, Table mode) cleanly out of the way until needed.
-3. **Clear pre-launch feedback:** Make it obvious what will be created (how many ads, which ad sets, active vs. paused, any warnings or missing fields) before clicking **Launch**.
-4. **Actionable launch history:** Make running launches, partial/failed batches, and recovery actions (inspecting errors, retrying, loading drafts) easy to scan and understand.
+**Ad Launches**
 
-Only `/launch` (and its panels/modals/table) is in scope — other sidebar tabs intentionally open an out-of-scope notice. You are free to rethink layout, copy, components, states, and interactions.
+![Ad Launches table](docs/screenshots/02-ad-launches.png)
 
-## Live follow-up
+**Table mode**
 
-After reviewing your submission together, we will ask you to make a focused follow-up change to what you built during the call.
+![Table mode](docs/screenshots/03-table-mode.png)
 
-## Run locally
+## Run
 
 ```bash
 pnpm install
 pnpm dev
 ```
 
-Open `http://localhost:3000/launch` (or whichever port Next.js prints).
+Open `http://localhost:3000/launch`.
 
-To verify before submitting:
+Before submitting, check:
 
 ```bash
 pnpm typecheck && pnpm test && pnpm build
 ```
-
-We will review the running UI together; no long write-up is needed.
-
-## Project structure
-
-- `app/(dashboard)/launch/page.tsx` — Entry route for `/launch`
-- `components/sidebar/` — Navigation rail and Launch sidebar
-- `components/launch/` — Launch header, Ad Sets, Ad Setup, Ads gallery, Table mode, modals, and Ad Launches table
-- `lib/mock/` — Sample accounts, ad sets, creatives, templates, drafts, launch history, and helpers
-- `public/creatives/` — Local sample creative images
